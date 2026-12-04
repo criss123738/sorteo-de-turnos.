@@ -1,25 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorteo de Exposición</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Sorteo de exposición</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-https://github.com/criss123738/sorteo-de-turnos..git
-    <div class="contenedor">
-        <h1>Sorteo de Exposición</h1>
-        <p>Orden de exposición de los equipos</p>
+  <main class="app">
+    <header class="encabezado">
+      <span class="etiqueta">ACTIVIDAD DE AULA</span>
+      <h1>Sorteo de exposición</h1>
+      <p>Descubre al azar el orden de presentación de los equipos.</p>
+    </header>
 
-        <button id="sortear">Sortear turno</button>
+    <section class="equipos" aria-labelledby="titulo-equipos">
+      <h2 id="titulo-equipos">Equipos participantes</h2>
+      <div class="equipo-grid">
+        <article class="equipo"><span class="equipo-numero">01</span><span>Alfa-tasmas</span></article>
+        <article class="equipo"><span class="equipo-numero">02</span><span>Beta-test</span></article>
+        <article class="equipo"><span class="equipo-numero">03</span><span>Gamma-zombies</span></article>
+        <article class="equipo"><span class="equipo-numero">04</span><span>Fuerza Delta-sastre</span></article>
+      </div>
+    </section>
 
-        <h2 id="mensaje"></h2>
-
-        <ol id="lista"></ol>
-    </div>
-
-    <script src="script.js"></script>
+    <section class="resultado" aria-labelledby="titulo-resultado">
+      <div class="resultado-cabecera">
+        <h2 id="titulo-resultado">Orden de exposición</h2>
+        <span id="contador" class="contador">0 / 4 turnos</span>
+      </div>
+      <ol id="lista" class="lista" aria-live="polite"></ol>
+      <p id="mensaje" class="mensaje" role="status">Presiona el botón para sortear el primer turno.</p>
+      <div class="acciones">
+        <button id="sortear" class="boton boton-principal" type="button">
+          <span aria-hidden="true">✦</span> Sortear turno
+        </button>
+        <!-- En la primera versión este botón no se utiliza. -->
+        <button id="nuevaRonda" class="boton boton-secundario" type="button" hidden>Nueva ronda</button>
+      </div>
+      <p class="nota">Cada equipo puede obtener un solo turno por ronda.</p>
+    </section>
+    <footer>Organización de exposiciones · Sorteo aleatorio</footer>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>

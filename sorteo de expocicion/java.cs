@@ -1,9 +1,8 @@
-
 const equipos = [
-    "Alfa-tasmas",
-    "Beta-test",
-    "Gamma-zombies",
-    "Fuerza Delta-sastre"
+  "Alfa-tasmas",
+  "Beta-test",
+  "Gamma-zombies",
+  "Fuerza Delta-sastre"
 ];
 
 let pendientes = [...equipos];
@@ -11,54 +10,99 @@ let turno = 1;
 let sorteando = false;
 
 const boton = document.getElementById("sortear");
+const botonNuevaRonda = document.getElementById("nuevaRonda");
 const lista = document.getElementById("lista");
 const mensaje = document.getElementById("mensaje");
+const contador = document.getElementById("contador");
 
-boton.addEventListener("click", sortearTurno);
+// Comprobar que los elementos existen
+if (boton && botonNuevaRonda && lista && mensaje && contador) {
 
-function sortearTurno() {
+  boton.addEventListener("click", sortearTurno);
+  botonNuevaRonda.addEventListener("click", nuevaRonda);
 
-    if (sorteando || pendientes.length === 0) {
-        return;
-    }
+  botonNuevaRonda.hidden = true;
+
+  contador.textContent = `0 / ${equipos.length} turnos`;
+
+  function sortearTurno() {
+
+    if (sorteando || pendientes.length === 0) return;
 
     sorteando = true;
     boton.disabled = true;
+    botonNuevaRonda.disabled = true;
 
     mensaje.textContent = "Sorteando...";
-    mensaje.classList.add("animacion");
+    mensaje.classList.remove("completado");
+    mensaje.classList.add("sorteando");
 
     setTimeout(() => {
 
-        const indice = Math.floor(
-            Math.random() * pendientes.length
-        );
+      const indice = Math.floor(Math.random() * pendientes.length);
+      const equipo = pendientes.splice(indice, 1)[0];
 
-        const equipo = pendientes.splice(indice, 1)[0];
+      const elemento = document.createElement("li");
+      const numero = document.createElement("span");
+      const nombre = document.createElement("span");
 
-        const elemento = document.createElement("li");
+      numero.className = "numero-turno";
+      numero.textContent = String(turno).padStart(2, "0");
 
-        elemento.textContent = `Turno ${turno}: ${equipo}`;
+      nombre.textContent = `Turno ${turno}: ${equipo}`;
 
-        lista.appendChild(elemento);
+      elemento.append(numero, nombre);
+      lista.appendChild(elemento);
 
-        turno++;
+      turno++;
 
-        mensaje.classList.remove("animacion");
+      contador.textContent =
+        `${turno - 1} / ${equipos.length} turnos`;
 
-        if (pendientes.length === 0) {
+      mensaje.classList.remove("sorteando");
 
-            mensaje.textContent = "Sorteo completado";
-            boton.disabled = true;
+      if (pendientes.length === 0) {
 
-        } else {
+        mensaje.textContent = "¡Sorteo completado!";
+        mensaje.classList.add("completado");
 
-            mensaje.textContent = "Turno asignado correctamente";
-            boton.disabled = false;
+        boton.disabled = true;
+        botonNuevaRonda.hidden = false;
+        botonNuevaRonda.disabled = false;
 
-        }
+      } else {
 
-        sorteando = false;
+        mensaje.textContent = "Turno asignado correctamente.";
+        boton.disabled = false;
 
-    }, 1500);
+      }
+
+      sorteando = false;
+
+    }, 1200);
+  }
+
+  function nuevaRonda() {
+
+    if (sorteando || pendientes.length > 0) return;
+
+    pendientes = [...equipos];
+    turno = 1;
+
+    lista.replaceChildren();
+
+    mensaje.textContent =
+      "Presiona el botón para sortear el primer turno.";
+
+    mensaje.classList.remove("completado", "sorteando");
+
+    contador.textContent = `0 / ${equipos.length} turnos`;
+
+    botonNuevaRonda.hidden = true;
+    botonNuevaRonda.disabled = true;
+    boton.disabled = false;
+  }
+
+} else {
+  console.error("Error: No se encontraron todos los elementos HTML.");
 }
